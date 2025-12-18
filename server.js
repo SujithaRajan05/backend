@@ -1,18 +1,25 @@
 const express = require('express');
+const dotenv = require('dotenv');
 const cors = require('cors');
-const authRoutes = require('./src/routes/authRoutes'); // adjust path if your server.js is at project root
-// If server.js is inside src/, then: const authRoutes = require('./routes/authRoutes');
+const connectDB = require('./src/config/db');
+
+dotenv.config();
+connectDB();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+// Routes
+const authRoutes = require('./src/routes/authRoutes');
+const planRoutes = require('./src/routes/plans');
+
 app.use('/api/auth', authRoutes);
+app.use('/api/plans', planRoutes);
 
-const PORT = 5000;
-
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log('Default Admin: admin@skyrecharge.com / admin123');
 });
-
